@@ -1,0 +1,18 @@
+FROM oraclelinux:9-slim
+
+RUN microdnf module enable maven:3.9 nodejs:22 
+RUN microdnf install git unzip maven nodejs npm
+RUN curl -L https://github.com/google/flatbuffers/releases/download/v24.12.23/Linux.flatc.binary.g++-13.zip -o /root/Linux.flatc.binary.g++-13.zip
+RUN unzip /root/Linux.flatc.binary.g++-13.zip -d /usr/bin/
+RUN useradd --create-home --shell /bin/bash user
+RUN microdnf clean all
+
+USER user
+RUN mkdir ~/.npm
+RUN npm config set prefix '~/.npm'
+RUN echo 'export PATH="$HOME/.npm/bin:$PATH"' >> ~/.bashrc
+RUN npm install -g @angular/cli@19
+
+WORKDIR /home/user
+
+CMD ["bash"]

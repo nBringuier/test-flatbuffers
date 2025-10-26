@@ -1,0 +1,27 @@
+{
+  "name": "FlatBuffers Dev Container",
+  "build": {
+    "dockerfile": "Containerfile",
+    "context": "."
+  },
+
+  // Dossier ouvert par défaut dans le conteneur
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+  // Extensions VS Code installées automatiquement
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // "ms-vscode.cpptools"
+      ]
+    }
+  },
+
+  // Utilisateur par défaut (doit correspondre à celui créé dans le Containerfile)
+  "remoteUser": "user",
+
+  "forwardPorts": [
+    4200,
+    8080
+  ]
+}

@@ -1,0 +1,4 @@
+java-test/target/
+lib/java/target/
+lib/ts/node_modules/
+lib/ts/lib/

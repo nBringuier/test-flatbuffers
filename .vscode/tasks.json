@@ -1,0 +1,53 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build container image",
+            "type": "shell",
+            "command": "docker build ${workspaceFolder}/.devcontainer/ -f ${workspaceFolder}/.devcontainer/Containerfile -t dev/flatbuffers",
+            "group": "build"
+        },
+        {
+            "label": "Build interface libs",
+            "type": "shell",
+            "command": "./build.sh",
+            "options": {
+                "cwd": "${workspaceFolder}/lib"
+            },
+            "group": "build"
+        },
+        {
+            "label": "Run Java test app",
+            "type": "shell",
+            "isBackground": true,
+            "command": "mvn spring-boot:run",
+            "options": {
+                "cwd": "${workspaceFolder}/java-test"
+            }
+        },
+        {
+            "label": "Run Angular test app",
+            "type": "npm",
+            "script": "start",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "typescript",
+                "pattern": "$tsc",
+                "background": {
+                "activeOnStart": true,
+                "beginsPattern": {
+                    "regexp": "(.*?)"
+                },
+                "endsPattern": {
+                    "regexp": "bundle generation complete"
+                }
+                }
+            },
+            "options": {
+                "cwd": "${workspaceFolder}/angular-test"
+            }
+        }
+    ]
+}

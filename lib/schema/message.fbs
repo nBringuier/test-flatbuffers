@@ -1,0 +1,11 @@
+namespace example;
+
+table Message {
+    id:ulong;
+    author:string;
+    text:string;
+    tags:[string];
+    created_at:ulong; // epoch seconds
+}
+
+root_type Message;

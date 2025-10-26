@@ -1,0 +1,11 @@
+<div *ngIf="messageService.message() as message">
+  <h3>Message reçu</h3>
+  <p><strong>ID :</strong> {{ message.id }}</p>
+  <p><strong>Auteur :</strong> {{ message.author }}</p>
+  <p><strong>Texte :</strong> {{ message.text }}</p>
+  <p><strong>Tags :</strong></p>
+  <ul>
+    <li *ngFor="let tag of message.tags">{{ tag }}</li>
+  </ul>
+</div>
+<button (click)="onClick()">Send random ID</button>
